@@ -120,6 +120,16 @@ section { position: relative; padding: clamp(4.5rem, 12vw, 9rem) var(--pad); bor
 .hero-name.lit { --hi: #ffffff; --lo: #6c6c70; }
 .hero-role.lit { --hi: #d7ff3a; --lo: #65752a; }
 
+/* site-wide glow (below the hero; JS creates it on fine pointers without reduced motion) */
+.glow {
+  position: fixed; left: 0; top: 0; width: 500px; height: 500px; margin: -250px 0 0 -250px;
+  border-radius: 50%; pointer-events: none; z-index: 60; mix-blend-mode: screen;
+  background: radial-gradient(circle, rgba(215, 255, 58, .13) 0%, rgba(215, 255, 58, .05) 40%, rgba(215, 255, 58, 0) 70%);
+  opacity: 0; transition: opacity .3s ease; will-change: transform;
+}
+.glow.on { opacity: 1; }
+.glow-on .card:hover { border-color: var(--accent-b); }
+
 /* ---------- projects ---------- */
 .card {
   position: relative; border: 1px solid var(--line); background: var(--bg2);
@@ -327,7 +337,7 @@ footer { padding: 2rem var(--pad); border-top: 1px solid var(--line); color: var
           <div class="res bi">
             <h4>Result</h4>
             <span class="big">+54.8%</span>
-            <p>Galway rent rose 54.8% from 2019 to 2025, against 31.9% in Dublin and 41.4% in Cork. Galway is now the 5th most expensive county for renters (ranked 5th of 26 counties).</p>
+            <p>Galway rent rose 54.8% from 2019 to 2025, against 31.9% in Dublin and 41.4% in Cork. Galway is now the 5th most expensive of 26 counties for renters.</p>
           </div>
         </div>
         <div class="links bi">
@@ -576,6 +586,36 @@ footer { padding: 2rem var(--pad); border-top: 1px solid var(--line); color: var
     window.addEventListener('scroll', function () {
       if (pending) place(pending.clientX, pending.clientY);
     }, { passive: true });
+  }
+
+  /* Site-wide glow: soft light below the hero. Never dims or hides content. */
+  if (effects) {
+    root.classList.add('glow-on');
+    var glow = document.createElement('div');
+    glow.className = 'glow';
+    glow.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(glow);
+    var mx = 0, my = 0, gx = 0, gy = 0, seen = false, inWin = false, running = false;
+    var heroEl = document.getElementById('top');
+    var step = function () {
+      running = false;
+      gx += (mx - gx) * 0.18; gy += (my - gy) * 0.18;
+      glow.style.transform = 'translate3d(' + gx + 'px,' + gy + 'px,0)';
+      /* the hero has its own flashlight, so hide this one while the pointer is over it */
+      var hr = heroEl ? heroEl.getBoundingClientRect() : null;
+      var overHero = hr && my >= hr.top && my <= hr.bottom;
+      glow.classList.toggle('on', seen && inWin && !overHero);
+      if (Math.abs(mx - gx) > 0.5 || Math.abs(my - gy) > 0.5) kick();
+    };
+    var kick = function () { if (!running) { running = true; requestAnimationFrame(step); } };
+    window.addEventListener('mousemove', function (e) {
+      mx = e.clientX; my = e.clientY; inWin = true;
+      if (!seen) { seen = true; gx = mx; gy = my; }
+      kick();
+    }, { passive: true });
+    window.addEventListener('scroll', kick, { passive: true });
+    root.addEventListener('mouseleave', function () { inWin = false; kick(); });
+    root.addEventListener('mouseenter', function () { inWin = true; kick(); });
   }
 })();
 </script>
