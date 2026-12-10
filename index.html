@@ -44,10 +44,6 @@ ul, ol { padding: 0; list-style: none; }
   font-family: var(--mono); font-size: .8rem; letter-spacing: .14em; text-transform: uppercase;
   color: var(--accent);
 }
-.todo {
-  font-family: var(--mono); font-size: .85em; color: var(--accent);
-  border: 1px dashed var(--accent-b); padding: .05em .4em; border-radius: 3px; white-space: normal;
-}
 .btn {
   display: inline-flex; align-items: center; min-height: 3rem; padding: .7rem 1.4rem;
   font-weight: 700; font-size: 1rem; text-decoration: none; border: 2px solid var(--fg);
@@ -161,10 +157,13 @@ section { position: relative; padding: clamp(4.5rem, 12vw, 9rem) var(--pad); bor
 }
 .timeline .when { font-family: var(--mono); font-size: .9rem; color: var(--accent); }
 .timeline .what { font-weight: 800; letter-spacing: -.03em; line-height: 1.05; font-size: clamp(1.6rem, 4vw, 2.8rem); }
-.timeline .where { color: var(--muted); }
+.timeline .where, .timeline .sub { color: var(--muted); }
+.timeline .sub { max-width: 44rem; }
+.certs { margin-top: 2.5rem; max-width: 52rem; color: var(--muted); font-size: .95rem; }
+.big-sm { font-size: clamp(2rem, 4.2vw, 3rem); }
 @media (min-width: 800px) {
   .timeline li { grid-template-columns: 14rem 1fr; gap: 2rem; align-items: baseline; }
-  .timeline .where { grid-column: 2; }
+  .timeline .where, .timeline .sub { grid-column: 2; }
 }
 
 /* ---------- skills ---------- */
@@ -288,11 +287,33 @@ footer { padding: 2rem var(--pad); border-top: 1px solid var(--line); color: var
         </div>
         <div class="links bi">
           <a class="btn btn-sm" href="https://github.com/abhinaytatamiya/churn-decision-engine" target="_blank" rel="noopener noreferrer">Repo on GitHub</a>
-          <span class="btn-off">Live app <span class="todo">[TODO: live app link]</span></span>
         </div>    </article>
 
     <article class="card rv" data-n="CARD B">
-        <div class="card-top bi"><span class="num">B.02</span><span class="tag">Dashboard / Tableau</span></div>
+        <div class="card-top bi"><span class="num">B.02</span><span class="tag">Supply chain / Power BI</span></div>
+        <h3 class="bi">India Solar Cell Supply Gap (ALMM List-II)</h3>
+        <div class="pmr">
+          <div class="bi">
+            <h4>Problem</h4>
+            <p>Since June 2026, government-backed solar projects in India must use Indian-made cells. Is there enough approved cell capacity, and what should module makers do?</p>
+          </div>
+          <div class="bi">
+            <h4>Method</h4>
+            <p>Built a 54-month dataset from Ministry of Commerce trade data and MNRE ALMM lists. Forecast cell imports with ARIMA (17% back-test error) in Python. Delivered a Power BI dashboard and a 5-page report.</p>
+          </div>
+          <div class="res bi">
+            <h4>Result</h4>
+            <span class="big big-sm">49 GW vs 234 GW</span>
+            <p>Approved cell capacity versus approved module capacity. Cell imports ran 29% to 47% below the no-rule forecast, China&rsquo;s share of cell imports fell from 47% to 3%, and four sourcing options are set out for module makers.</p>
+          </div>
+        </div>
+        <div class="links bi">
+          <a class="btn btn-sm" href="https://app.powerbi.com/view?r=eyJrIjoiOTZiM2E3NjktZDM4Ni00YWEzLWE3ZjktZjNlYWU0MjQzZWQxIiwidCI6IjEzZTNiMTg2LWM0NDYtNGFhYi05YzZkLTlhYjliYjc2ODE2YyIsImMiOjh9" target="_blank" rel="noopener noreferrer">Open dashboard</a>
+        </div>
+    </article>
+
+    <article class="card rv" data-n="CARD C">
+        <div class="card-top bi"><span class="num">C.03</span><span class="tag">Dashboard / Tableau</span></div>
         <h3 class="bi">Galway Rent Affordability Dashboard</h3>
         <div class="pmr">
           <div class="bi">
@@ -302,20 +323,19 @@ footer { padding: 2rem var(--pad); border-top: 1px solid var(--line); color: var
           <div class="bi">
             <h4>Method</h4>
             <p>Cleaned 18 years of Irish rental data (2007 to 2025) and built an interactive Tableau Public dashboard.</p>
-            <p class="insight">Data source: <span class="todo">[TODO: data source]</span></p>
           </div>
           <div class="res bi">
             <h4>Result</h4>
             <span class="big">+54.8%</span>
-            <p>Galway rent rose 54.8% from 2019 to 2025, against 31.9% in Dublin and 41.4% in Cork. Galway is now the 5th most expensive county for renters.</p>
+            <p>Galway rent rose 54.8% from 2019 to 2025, against 31.9% in Dublin and 41.4% in Cork. Galway is now the 5th most expensive county for renters (ranked 5th of 26 counties).</p>
           </div>
         </div>
         <div class="links bi">
           <a class="btn btn-sm" href="https://public.tableau.com/views/Galway-Rent-Crisis-2007-2025/Dashboard1" target="_blank" rel="noopener noreferrer">View dashboard</a>
         </div>    </article>
 
-    <article class="card rv" data-n="CARD C">
-        <div class="card-top bi"><span class="num">C.03</span><span class="tag">Marketing strategy</span></div>
+    <article class="card rv" data-n="CARD D">
+        <div class="card-top bi"><span class="num">D.04</span><span class="tag">Marketing strategy</span></div>
         <h3 class="bi">Primark Marketing Strategy Redesign</h3>
         <div class="pmr">
           <div class="bi">
@@ -328,13 +348,13 @@ footer { padding: 2rem var(--pad); border-top: 1px solid var(--line); color: var
           </div>
           <div class="res bi">
             <h4>Result</h4>
-            <span class="big">15%</span>
-            <p>Projected lift in repeat purchase rate. <span class="todo">[TODO: source of estimate]</span></p>
+            <span class="big">13-slide pitch</span>
+            <p>Sent cold to Primark&rsquo;s Chief Customer Officer.</p>
           </div>
         </div>    </article>
 
-    <article class="card rv" data-n="CARD D">
-        <div class="card-top bi"><span class="num">D.04</span><span class="tag">MSc capstone / team project</span></div>
+    <article class="card rv" data-n="CARD E">
+        <div class="card-top bi"><span class="num">E.05</span><span class="tag">MSc capstone / team project / graded 73%</span></div>
         <h3 class="bi">Urban Delivery CO&#8322; Optimisation</h3>
         <div class="pmr">
           <div class="bi">
@@ -356,8 +376,8 @@ footer { padding: 2rem var(--pad); border-top: 1px solid var(--line); color: var
           <span class="btn-off">Code is private, no repo link</span>
         </div>    </article>
 
-    <article class="card rv" data-n="CARD E">
-        <div class="card-top bi"><span class="num">E.05</span><span class="tag">Streamlit app</span></div>
+    <article class="card rv" data-n="CARD F">
+        <div class="card-top bi"><span class="num">F.06</span><span class="tag">Streamlit app</span></div>
         <h3 class="bi">Portfolio Intelligence App</h3>
         <div class="pmr">
           <div class="bi">
@@ -370,7 +390,7 @@ footer { padding: 2rem var(--pad); border-top: 1px solid var(--line); color: var
           </div>
           <div class="res bi">
             <h4>Result</h4>
-            <p>Deployed as a live public app, built on synthetic data. <span class="todo">[TODO: outcome or metric, none supplied]</span></p>
+            <p>Live public app built on synthetic portfolio data.</p>
           </div>
         </div>
         <div class="links bi">
@@ -389,7 +409,7 @@ footer { padding: 2rem var(--pad); border-top: 1px solid var(--line); color: var
     </div>
     <div class="bg-lines">
       <p class="rv" data-n="LINE" style="--oi:-.6rem"><span class="bi">I own and run five salons in India: three men&rsquo;s grooming and two women&rsquo;s.</span></p>
-      <p class="rv" data-n="LINE" style="--oi:-.6rem"><span class="bi">I&rsquo;m launching Bare Lab, a post-workout hair and scalp care brand.</span></p>
+      <p class="rv" data-n="LINE" style="--oi:-.6rem"><span class="bi">I&rsquo;m part of the family team behind Arova Care, a home nursing service in Ahmedabad, Rajkot and Surat. I built its website and booking apps.</span></p>
       <p class="rv" data-n="LINE" style="--oi:-.6rem"><span class="bi">It taught me to read a P&amp;L, staff a rota, price a service and listen to customers.</span></p>
     </div>
   </div>
@@ -404,26 +424,28 @@ footer { padding: 2rem var(--pad); border-top: 1px solid var(--line); color: var
     </div>
     <ol class="timeline">
       <li class="rv" data-n="ENTRY">
-        <span class="when bi">2026</span>
+        <span class="when bi">May 2026 to Jul 2026</span>
+        <span class="what bi">Freelance Data and Systems Consultant</span>
+        <span class="where bi">Bryill Hospitality Limited, Galway</span>
+        <span class="sub bi">Won through cold outreach; rebuilt the client&rsquo;s Excel event planner, fixing 10 structural issues. Signed off and now in production use.</span>
+      </li>
+      <li class="rv" data-n="ENTRY">
+        <span class="when bi">Apr 2026 to present</span>
+        <span class="what bi">Sales Advisor</span>
+        <span class="where bi">Marks &amp; Spencer, Galway (Seasonal Customer Assistant, Dec 2025)</span>
+      </li>
+      <li class="rv" data-n="ENTRY">
+        <span class="when bi">Sep 2025 to Nov 2026</span>
         <span class="what bi">MSc Business Analytics (2:1)</span>
         <span class="where bi">University of Galway</span>
       </li>
       <li class="rv" data-n="ENTRY">
-        <span class="when bi"><span class="todo">[TODO: dates]</span></span>
-        <span class="what bi">Sales Advisor (part-time)</span>
-        <span class="where bi">Marks &amp; Spencer Galway</span>
-      </li>
-      <li class="rv" data-n="ENTRY">
-        <span class="when bi"><span class="todo">[TODO: dates]</span></span>
-        <span class="what bi">Internships</span>
-        <span class="where bi"><span class="todo">[TODO: internship names, none in the previous site]</span></span>
-      </li>
-      <li class="rv" data-n="ENTRY">
-        <span class="when bi"><span class="todo">[TODO: dates]</span></span>
-        <span class="what bi">BCom (advanced statistics)</span>
+        <span class="when bi">Sep 2022 to Feb 2025</span>
+        <span class="what bi">BCom (Advanced Statistics)</span>
         <span class="where bi">Gujarat University</span>
       </li>
     </ol>
+    <p class="certs rv" data-n="CERTS" style="--oi:-.6rem"><span class="bi">Certifications: McKinsey Forward Program (2026), Foundations of Business Analysis, SAP (2026), Employability Award, University of Galway (2025)</span></p>
   </div>
 </section>
 
@@ -444,6 +466,8 @@ footer { padding: 2rem var(--pad); border-top: 1px solid var(--line); color: var
       <li class="bi">AWS (S3, EMR, Hive)</li>
       <li class="bi">scikit-learn</li>
       <li class="bi">Streamlit</li>
+      <li class="bi">statsmodels (ARIMA)</li>
+      <li class="bi">Google OR-Tools</li>
     </ul>
   </div>
 </section>
