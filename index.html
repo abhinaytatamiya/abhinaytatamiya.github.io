@@ -20,8 +20,7 @@
   --sans: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
   --pad: clamp(1.25rem, 5vw, 4rem);
-  --t: .6s;
-}
+  }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
@@ -91,6 +90,7 @@ section { position: relative; padding: clamp(4.5rem, 12vw, 9rem) var(--pad); bor
   border-top: 0; overflow: hidden; padding-top: 3rem;
 }
 .hero .wrap { width: 100%; }
+.hero { --oi: .9rem; }
 .hero-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; }
 .hero-name {
   font-weight: 900; letter-spacing: -.055em; line-height: .84;
@@ -127,13 +127,7 @@ section { position: relative; padding: clamp(4.5rem, 12vw, 9rem) var(--pad); bor
 /* ---------- projects ---------- */
 .card {
   position: relative; border: 1px solid var(--line); background: var(--bg2);
-  padding: clamp(1.4rem, 4vw, 3rem); margin-top: 2.2rem;
-  transition: border-color var(--t) ease, background-color var(--t) ease;
-}
-.card::before {
-  content: attr(data-dim); position: absolute; top: -.7rem; left: 1rem; padding: 0 .5rem;
-  background: var(--bg); color: var(--accent); font-family: var(--mono); font-size: .7rem; letter-spacing: .08em;
-  opacity: 0; transition: opacity var(--t) ease; pointer-events: none;
+  padding: clamp(1.4rem, 4vw, 3rem); margin-top: 2.2rem; --oi: 0px;
 }
 .card-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; margin-bottom: 1rem; }
 .num { font-family: var(--mono); font-size: .85rem; color: var(--accent); }
@@ -163,7 +157,7 @@ section { position: relative; padding: clamp(4.5rem, 12vw, 9rem) var(--pad); bor
 /* ---------- timeline ---------- */
 .timeline { border-top: 1px solid var(--line); }
 .timeline li {
-  display: grid; gap: .4rem; padding: 1.6rem 0; border-bottom: 1px solid var(--line);
+  --oi: 0px; display: grid; gap: .4rem; padding: 1.6rem 0; border-bottom: 1px solid var(--line);
 }
 .timeline .when { font-family: var(--mono); font-size: .9rem; color: var(--accent); }
 .timeline .what { font-weight: 800; letter-spacing: -.03em; line-height: 1.05; font-size: clamp(1.6rem, 4vw, 2.8rem); }
@@ -191,36 +185,37 @@ section { position: relative; padding: clamp(4.5rem, 12vw, 9rem) var(--pad); bor
 .contact-links { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2.5rem; }
 footer { padding: 2rem var(--pad); border-top: 1px solid var(--line); color: var(--muted); font-family: var(--mono); font-size: .78rem; }
 
-/* ---------- blueprint reveal (only when .bp-on is set by JS) ---------- */
-.bp-on .bp::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+/* ---------- blueprint reveal (only when .bp-on is set by JS) ----------
+   Per element: hidden -> .bp-show (grid + outline, 0.3s) -> .in (content fades and rises, 0.5s, staggered 80ms) */
+.bi { transition: opacity .5s ease, transform .5s ease; }
+.bp-on .rv { position: relative; }
+.bp-on .rv::after {
+  content: ""; position: absolute; inset: var(--oi, -.75rem); pointer-events: none; z-index: 2;
+  border: 1px dashed var(--accent-b);
   background-image:
-    linear-gradient(var(--accent-a) 1px, transparent 1px),
-    linear-gradient(90deg, var(--accent-a) 1px, transparent 1px);
-  background-size: 24px 24px;
-  opacity: 0; transition: opacity var(--t) ease;
+    linear-gradient(rgba(215, 255, 58, .22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(215, 255, 58, .22) 1px, transparent 1px);
+  background-size: 20px 20px;
+  opacity: 0; transition: opacity .3s ease;
 }
-.bp-on .bp:not(.in)::before { opacity: 1; }
-.bp-on .bp::after {
-  content: attr(data-bp); position: absolute; top: .9rem; right: var(--pad); z-index: 1; pointer-events: none;
-  font-family: var(--mono); font-size: .7rem; letter-spacing: .1em; color: var(--accent);
-  opacity: 0; transition: opacity var(--t) ease;
+.bp-on .rv::before {
+  content: attr(data-bp); position: absolute; z-index: 3; pointer-events: none;
+  top: calc(var(--oi, -.75rem) - .65rem); left: calc(var(--oi, -.75rem) + 1rem); padding: 0 .4rem;
+  background: var(--bg); color: var(--accent); font-family: var(--mono); font-size: .7rem; letter-spacing: .08em;
+  white-space: nowrap; opacity: 0; transition: opacity .3s ease;
 }
-.bp-on .bp:not(.in)::after { opacity: 1; }
-.bp-on .hero.bp::after { top: 4.5rem; }
+.bp-on .rv.bp-show::after, .bp-on .rv.bp-show::before { opacity: 1; }
+.bp-on .rv.in::after, .bp-on .rv.in::before { opacity: 0; transition: opacity .5s ease .1s; }
 
-.bi { transition: opacity var(--t) ease, transform var(--t) ease; }
-.bp-on .bp:not(.in) .bi { opacity: 0; transform: translateY(10px); }
+.bp-on .rv:not(.in) .bi { opacity: 0; transform: translateY(14px); }
+.bp-on .rv.in .bi { transition-delay: calc(var(--i, 0) * 80ms); }
 
-.bp-title { transition: color var(--t) ease, -webkit-text-stroke-color var(--t) ease; -webkit-text-stroke: 1px transparent; }
-.bp-on .bp:not(.in) .bp-title { color: transparent; -webkit-text-stroke-color: var(--accent); }
+.bp-title { -webkit-text-stroke: 1.5px transparent; transition: color .5s ease, -webkit-text-stroke-color .4s ease; }
+.bp-on .rv:not(.in) .bp-title { color: transparent; }
+.bp-on .rv.bp-show:not(.in) .bp-title { -webkit-text-stroke-color: var(--accent); }
 
-.bp-on .bp:not(.in) .card { border-color: var(--accent-b); background-color: transparent; }
-.bp-on .bp:not(.in) .card::before { opacity: 1; }
-.bp-on .bp:not(.in) .timeline li,
-.bp-on .bp:not(.in) .timeline { border-color: var(--accent-b); }
-.skills li, .timeline, .timeline li { transition: border-color var(--t) ease; }
-.bp-on .bp:not(.in) .skills li { border-color: var(--accent-b); border-style: dashed; color: transparent; }
+.card, .timeline li { transition: border-color .5s ease, background-color .5s ease; }
+.bp-on .card.rv:not(.in) { border-color: transparent; background-color: transparent; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -245,7 +240,7 @@ footer { padding: 2rem var(--pad); border-top: 1px solid var(--line); color: var
 <main id="main">
 
 <!-- 1. HERO -->
-<section class="hero bp" id="top" data-bp="SEC 01 / HERO / W 100% H 100VH">
+<section class="hero rv" id="top" data-n="HERO">
   <div class="spot" id="spot" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hero-meta bi">
@@ -266,218 +261,203 @@ footer { padding: 2rem var(--pad); border-top: 1px solid var(--line); color: var
 </section>
 
 <!-- 2. PROJECTS -->
-<section class="bp" id="projects" aria-labelledby="h-projects" data-bp="SEC 02 / PROJECTS / W 100% H AUTO">
+<section id="projects" aria-labelledby="h-projects">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head rv" data-n="HEADING">
       <span class="kicker bi">02 / Selected work</span>
       <h2 class="display bp-title" id="h-projects">Projects</h2>
     </div>
 
-    <article class="card" data-dim="CARD A / 1248 x AUTO">
-      <div class="bi">
-        <div class="card-top"><span class="num">A.01</span><span class="tag">Churn analytics</span></div>
-        <h3>Customer Churn Decision Engine</h3>
+    <article class="card rv" data-n="CARD A">
+        <div class="card-top bi"><span class="num">A.01</span><span class="tag">Churn analytics</span></div>
+        <h3 class="bi">Customer Churn Decision Engine</h3>
         <div class="pmr">
-          <div>
+          <div class="bi">
             <h4>Problem</h4>
             <p>Subscription businesses know customers leave but not which ones to save, in what order, within what budget.</p>
           </div>
-          <div>
+          <div class="bi">
             <h4>Method</h4>
-            <p>Logistic regression, random forest and XGBoost on 7,043 telecom customers (public IBM Telco data), with SHAP explanations, a risk vs revenue segmentation with an action playbook, and a budget optimiser that ranks customers by expected revenue saved per euro. Delivered as a 7-page Streamlit app with SQL queries and 22 automated tests.</p>
+            <p>Logistic regression, random forest and XGBoost on 7,043 telecom customers (public IBM Telco data), with SHAP explanations, a risk vs revenue segmentation with an action playbook, and a budget optimiser that ranks customers by expected revenue saved per dollar. Delivered as a 7-page Streamlit app with SQL queries and 22 automated tests.</p>
           </div>
-          <div class="res">
+          <div class="res bi">
             <h4>Result</h4>
             <span class="big">AUC 0.844</span>
-            <p>Best model. Under scenario assumptions (30% save rate, 50 per contact), a 5,000 budget targets 100 customers and saves an estimated 32,200 a year, about a 6.4x return.</p>
+            <p>Best model. Under scenario assumptions (30% save rate, $50 per contact), a $5,000 budget targets 100 customers and saves an estimated $32,200 a year, about a 6.4x return.</p>
           </div>
         </div>
-        <div class="links">
+        <div class="links bi">
           <a class="btn btn-sm" href="https://github.com/abhinaytatamiya/churn-decision-engine" target="_blank" rel="noopener noreferrer">Repo on GitHub</a>
           <span class="btn-off">Live app <span class="todo">[TODO: live app link]</span></span>
-        </div>
-      </div>
-    </article>
+        </div>    </article>
 
-    <article class="card" data-dim="CARD B / 1248 x AUTO">
-      <div class="bi">
-        <div class="card-top"><span class="num">B.02</span><span class="tag">Dashboard / Tableau</span></div>
-        <h3>Galway Rent Affordability Dashboard</h3>
+    <article class="card rv" data-n="CARD B">
+        <div class="card-top bi"><span class="num">B.02</span><span class="tag">Dashboard / Tableau</span></div>
+        <h3 class="bi">Galway Rent Affordability Dashboard</h3>
         <div class="pmr">
-          <div>
+          <div class="bi">
             <h4>Problem</h4>
             <p>Rent coverage focuses on Dublin, hiding how fast smaller cities are rising.</p>
           </div>
-          <div>
+          <div class="bi">
             <h4>Method</h4>
             <p>Cleaned 18 years of Irish rental data (2007 to 2025) and built an interactive Tableau Public dashboard.</p>
             <p class="insight">Data source: <span class="todo">[TODO: data source]</span></p>
           </div>
-          <div class="res">
+          <div class="res bi">
             <h4>Result</h4>
             <span class="big">+54.8%</span>
             <p>Galway rent rose 54.8% from 2019 to 2025, against 31.9% in Dublin and 41.4% in Cork. Galway is now the 5th most expensive county for renters.</p>
           </div>
         </div>
-        <div class="links">
+        <div class="links bi">
           <a class="btn btn-sm" href="https://public.tableau.com/views/Galway-Rent-Crisis-2007-2025/Dashboard1" target="_blank" rel="noopener noreferrer">View dashboard</a>
-        </div>
-      </div>
-    </article>
+        </div>    </article>
 
-    <article class="card" data-dim="CARD C / 1248 x AUTO">
-      <div class="bi">
-        <div class="card-top"><span class="num">C.03</span><span class="tag">Marketing strategy</span></div>
-        <h3>Primark Marketing Strategy Redesign</h3>
+    <article class="card rv" data-n="CARD C">
+        <div class="card-top bi"><span class="num">C.03</span><span class="tag">Marketing strategy</span></div>
+        <h3 class="bi">Primark Marketing Strategy Redesign</h3>
         <div class="pmr">
-          <div>
+          <div class="bi">
             <h4>Problem</h4>
             <p>A &pound;9.4bn retailer with no loyalty scheme and no first-party customer data.</p>
           </div>
-          <div>
+          <div class="bi">
             <h4>Method</h4>
             <p>An unsolicited strategy pitch that designs PriPass, a five-tactic in-store loyalty app, with a rollout plan.</p>
           </div>
-          <div class="res">
+          <div class="res bi">
             <h4>Result</h4>
             <span class="big">15%</span>
             <p>Projected lift in repeat purchase rate. <span class="todo">[TODO: source of estimate]</span></p>
           </div>
-        </div>
-      </div>
-    </article>
+        </div>    </article>
 
-    <article class="card" data-dim="CARD D / 1248 x AUTO">
-      <div class="bi">
-        <div class="card-top"><span class="num">D.04</span><span class="tag">MSc capstone / team project</span></div>
-        <h3>Urban Delivery CO&#8322; Optimisation</h3>
+    <article class="card rv" data-n="CARD D">
+        <div class="card-top bi"><span class="num">D.04</span><span class="tag">MSc capstone / team project</span></div>
+        <h3 class="bi">Urban Delivery CO&#8322; Optimisation</h3>
         <div class="pmr">
-          <div>
+          <div class="bi">
             <h4>Problem</h4>
             <p>Last-mile routes are planned for shortest distance. Could emissions-first routing cut CO&#8322;?</p>
           </div>
-          <div>
+          <div class="bi">
             <h4>Method</h4>
             <p>An emissions prediction model (gradient boosting) plus vehicle routing with time windows in Google OR-Tools, across 1,200 deliveries in Delhi. Compared three scenarios: distance-first, CO&#8322;-first and balanced.</p>
           </div>
-          <div class="res">
+          <div class="res bi">
             <h4>Result</h4>
             <span class="big">&lt;0.1%</span>
             <p>CO&#8322; saved by emissions-first routing versus distance-first.</p>
             <p class="insight">Key insight: for this fleet, routing alone barely moves emissions. Real savings need changes to vehicle mix, load and scheduling.</p>
           </div>
         </div>
-        <div class="links">
+        <div class="links bi">
           <span class="btn-off">Code is private, no repo link</span>
-        </div>
-      </div>
-    </article>
+        </div>    </article>
 
-    <article class="card" data-dim="CARD E / 1248 x AUTO">
-      <div class="bi">
-        <div class="card-top"><span class="num">E.05</span><span class="tag">Streamlit app</span></div>
-        <h3>Portfolio Intelligence App</h3>
+    <article class="card rv" data-n="CARD E">
+        <div class="card-top bi"><span class="num">E.05</span><span class="tag">Streamlit app</span></div>
+        <h3 class="bi">Portfolio Intelligence App</h3>
         <div class="pmr">
-          <div>
+          <div class="bi">
             <h4>Problem</h4>
             <p>Project offices struggle to see portfolio risk and resource overload in one place.</p>
           </div>
-          <div>
+          <div class="bi">
             <h4>Method</h4>
             <p>A 5-page Streamlit app (overview, risk, resources, scenario planning, executive briefing) built in Python, Pandas and Plotly on synthetic portfolio data.</p>
           </div>
-          <div class="res">
+          <div class="res bi">
             <h4>Result</h4>
             <p>Deployed as a live public app, built on synthetic data. <span class="todo">[TODO: outcome or metric, none supplied]</span></p>
           </div>
         </div>
-        <div class="links">
+        <div class="links bi">
           <a class="btn btn-sm" href="https://portfolio-intelligence-by-abhinay.streamlit.app/" target="_blank" rel="noopener noreferrer">Live app</a>
           <a class="btn btn-sm" href="https://github.com/abhinaytatamiya/portfolio-intelligence" target="_blank" rel="noopener noreferrer">Repo on GitHub</a>
-        </div>
-      </div>
-    </article>
+        </div>    </article>
   </div>
 </section>
 
 <!-- 3. BUSINESS BACKGROUND -->
-<section class="bp" id="background" aria-labelledby="h-background" data-bp="SEC 03 / BACKGROUND / W 100% H AUTO">
+<section id="background" aria-labelledby="h-background">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head rv" data-n="HEADING">
       <span class="kicker bi">03 / Outside the classroom</span>
       <h2 class="display bp-title" id="h-background">Business background</h2>
     </div>
-    <div class="bg-lines bi">
-      <p>I own and run five salons in India: three men&rsquo;s grooming and two women&rsquo;s.</p>
-      <p>I&rsquo;m launching Bare Lab, a post-workout hair and scalp care brand.</p>
-      <p>It taught me to read a P&amp;L, staff a rota, price a service and listen to customers.</p>
+    <div class="bg-lines">
+      <p class="rv" data-n="LINE" style="--oi:-.6rem"><span class="bi">I own and run five salons in India: three men&rsquo;s grooming and two women&rsquo;s.</span></p>
+      <p class="rv" data-n="LINE" style="--oi:-.6rem"><span class="bi">I&rsquo;m launching Bare Lab, a post-workout hair and scalp care brand.</span></p>
+      <p class="rv" data-n="LINE" style="--oi:-.6rem"><span class="bi">It taught me to read a P&amp;L, staff a rota, price a service and listen to customers.</span></p>
     </div>
   </div>
 </section>
 
 <!-- 4. EXPERIENCE -->
-<section class="bp" id="experience" aria-labelledby="h-experience" data-bp="SEC 04 / EXPERIENCE / W 100% H AUTO">
+<section id="experience" aria-labelledby="h-experience">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head rv" data-n="HEADING">
       <span class="kicker bi">04 / Timeline</span>
       <h2 class="display bp-title" id="h-experience">Experience</h2>
     </div>
-    <ol class="timeline bi">
-      <li>
-        <span class="when">2026</span>
-        <span class="what">MSc Business Analytics (2:1)</span>
-        <span class="where">University of Galway</span>
+    <ol class="timeline">
+      <li class="rv" data-n="ENTRY">
+        <span class="when bi">2026</span>
+        <span class="what bi">MSc Business Analytics (2:1)</span>
+        <span class="where bi">University of Galway</span>
       </li>
-      <li>
-        <span class="when"><span class="todo">[TODO: dates]</span></span>
-        <span class="what">Sales Advisor (part-time)</span>
-        <span class="where">Marks &amp; Spencer Galway</span>
+      <li class="rv" data-n="ENTRY">
+        <span class="when bi"><span class="todo">[TODO: dates]</span></span>
+        <span class="what bi">Sales Advisor (part-time)</span>
+        <span class="where bi">Marks &amp; Spencer Galway</span>
       </li>
-      <li>
-        <span class="when"><span class="todo">[TODO: dates]</span></span>
-        <span class="what">Internships</span>
-        <span class="where"><span class="todo">[TODO: internship names, none in the previous site]</span></span>
+      <li class="rv" data-n="ENTRY">
+        <span class="when bi"><span class="todo">[TODO: dates]</span></span>
+        <span class="what bi">Internships</span>
+        <span class="where bi"><span class="todo">[TODO: internship names, none in the previous site]</span></span>
       </li>
-      <li>
-        <span class="when"><span class="todo">[TODO: dates]</span></span>
-        <span class="what">BCom (advanced statistics)</span>
-        <span class="where">Gujarat University</span>
+      <li class="rv" data-n="ENTRY">
+        <span class="when bi"><span class="todo">[TODO: dates]</span></span>
+        <span class="what bi">BCom (advanced statistics)</span>
+        <span class="where bi">Gujarat University</span>
       </li>
     </ol>
   </div>
 </section>
 
 <!-- 5. SKILLS -->
-<section class="bp" id="skills" aria-labelledby="h-skills" data-bp="SEC 05 / SKILLS / W 100% H AUTO">
+<section id="skills" aria-labelledby="h-skills">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head rv" data-n="HEADING">
       <span class="kicker bi">05 / Toolkit</span>
       <h2 class="display bp-title" id="h-skills">Skills</h2>
     </div>
-    <ul class="skills bi">
-      <li>Python</li>
-      <li>R</li>
-      <li>SQL</li>
-      <li>Tableau</li>
-      <li>Power BI</li>
-      <li>Excel</li>
-      <li>AWS (S3, EMR, Hive)</li>
-      <li>scikit-learn</li>
-      <li>Streamlit</li>
+    <ul class="skills rv" data-n="SKILLS">
+      <li class="bi">Python</li>
+      <li class="bi">R</li>
+      <li class="bi">SQL</li>
+      <li class="bi">Tableau</li>
+      <li class="bi">Power BI</li>
+      <li class="bi">Excel</li>
+      <li class="bi">AWS (S3, EMR, Hive)</li>
+      <li class="bi">scikit-learn</li>
+      <li class="bi">Streamlit</li>
     </ul>
   </div>
 </section>
 
 <!-- 6. CONTACT -->
-<section class="bp" id="contact" aria-labelledby="h-contact" data-bp="SEC 06 / CONTACT / W 100% H AUTO">
+<section id="contact" aria-labelledby="h-contact">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head rv" data-n="HEADING">
       <span class="kicker bi">06 / Say hello</span>
       <h2 class="display bp-title" id="h-contact">Contact</h2>
     </div>
-    <div class="bi">
-      <a class="mail" href="mailto:abhitatamiya05@gmail.com">abhitatamiya05@gmail.com</a>
-      <div class="contact-links">
+    <div class="rv" data-n="CONTACT">
+      <a class="mail bi" href="mailto:abhitatamiya05@gmail.com">abhitatamiya05@gmail.com</a>
+      <div class="contact-links bi">
         <a class="btn" href="https://www.linkedin.com/in/abhinay-tatamiya-129302220" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a class="btn" href="https://github.com/abhinaytatamiya" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
@@ -495,28 +475,52 @@ footer { padding: 2rem var(--pad); border-top: 1px solid var(--line); color: var
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var touch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
   var effects = !reduced && !touch;
-  var sections = document.querySelectorAll('.bp');
-
-  /* Blueprint reveal: sections resolve over 0.6s as they enter the viewport. */
+  
+  /* Blueprint reveal: each element has its own state.
+     hidden -> grid + outline (0.3s) -> content fades and rises (0.5s, 80ms stagger). */
+  var items = document.querySelectorAll('.rv');
+  var STAGE = 300;
+  function reveal(el, instant) {
+    if (el.classList.contains('in') || el._rv) return;
+    el._rv = true;
+    if (instant) { el.classList.add('in'); return; }
+    var r = el.getBoundingClientRect();
+    el.setAttribute('data-bp', (el.getAttribute('data-n') || 'BOX') + ' / ' +
+      Math.round(r.width) + ' x ' + Math.round(r.height) + ' PX');
+    el.classList.add('bp-show');
+    setTimeout(function () { el.classList.add('in'); }, STAGE);
+  }
   if (effects && 'IntersectionObserver' in window) {
     root.classList.add('bp-on');
+    items.forEach(function (el) {
+      el.querySelectorAll('.bi').forEach(function (c, i) { c.style.setProperty('--i', Math.min(i, 7)); });
+    });
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        var vh = window.innerHeight;
+        if (e.isIntersecting) {
+          /* about 15% of the element, or 15% of the viewport for very tall elements */
+          if (e.intersectionRatio >= 0.15 || e.intersectionRect.height >= 0.15 * vh) {
+            reveal(e.target); io.unobserve(e.target);
+          }
+        } else if (e.boundingClientRect.bottom < 0) {
+          /* scrolled past without being seen (jump link, fast scroll) */
+          reveal(e.target, true); io.unobserve(e.target);
+        }
       });
-    }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
-    sections.forEach(function (s) { io.observe(s); });
-    /* Failsafe: never leave a section in blueprint state for long. */
+    }, { threshold: [0, 0.05, 0.1, 0.15, 0.25, 0.5] });
+    items.forEach(function (el) { io.observe(el); });
+    /* Failsafe: anything already on screen after load is revealed. */
     window.addEventListener('load', function () {
       setTimeout(function () {
-        sections.forEach(function (s) {
-          var r = s.getBoundingClientRect();
-          if (r.top < window.innerHeight && r.bottom > 0) s.classList.add('in');
+        items.forEach(function (el) {
+          var r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight * 0.85 && r.bottom > 0) reveal(el);
         });
-      }, 400);
+      }, 900);
     });
   } else {
-    sections.forEach(function (s) { s.classList.add('in'); });
+    items.forEach(function (el) { el.classList.add('in'); });
   }
 
   /* Flashlight: hero only, fine pointers, no reduced motion. */
